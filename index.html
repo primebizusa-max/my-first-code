@@ -1,92 +1,197 @@
 <!DOCTYPE html>
-<html>
-  <title>আমার প্রথম পেজ</title>
-</head>
-<body>
-  <h1>Hello, World!</h1>
-  <p>এটি আমার প্রথম কোড।</p>
-</body>
-  <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>আমার প্রথম ওয়েবসাইট</title>
+  <title>My Website | Welcome</title>
+  <meta name="description" content="Welcome to my website.">
   <style>
-    /* ওয়েবসাইটের সুন্দর ডিজাইন */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      text-align: center;
-    }
-    .container {
-      background-color: white;
-      padding: 40px;
-      border-radius: 15px;
-      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-      max-width: 500px;
-      width: 90%;
-    }
-    h1 {
-      color: #333;
-      margin-bottom: 20px;
-    }
-    p {
-      color: #666;
-      font-size: 18px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: #1f2937;
       line-height: 1.6;
-      margin-bottom: 30px;
+      background: #f9fafb;
     }
-    .btn {
-      background-color: #4CAF50;
-      color: white;
-      padding: 12px 24px;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      cursor: pointer;
-      transition: background-color 0.3s;
+    header {
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      z-index: 100;
+    }
+    nav {
+      max-width: 1100px;
+      margin: auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo { font-size: 1.5rem; font-weight: 700; color: #2563eb; }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    nav a {
       text-decoration: none;
+      color: #374151;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: #2563eb; }
+
+    .hero {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #ffffff;
+      text-align: center;
+      padding: 6rem 1.5rem;
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 2rem; opacity: 0.95; }
+    .btn {
       display: inline-block;
+      padding: 0.85rem 2rem;
+      background: #ffffff;
+      color: #2563eb;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
-    .btn:hover {
-      background-color: #45a049;
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+
+    section { max-width: 1100px; margin: auto; padding: 4rem 1.5rem; }
+    section h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 2.5rem;
+      color: #111827;
     }
-    .profile-img {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin-bottom: 20px;
-      border: 4px solid #4CAF50;
+    .about p { max-width: 750px; margin: 0 auto; text-align: center; font-size: 1.1rem; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+    .card .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .card h3 { margin-bottom: 0.5rem; color: #2563eb; }
+
+    .contact { background: #eef2ff; border-radius: 16px; margin: 2rem auto 4rem; }
+    .contact form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .contact input, .contact textarea {
+      padding: 0.9rem;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    .contact input:focus, .contact textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+    }
+    .contact button {
+      padding: 0.9rem;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .contact button:hover { background: #1d4ed8; }
+
+    footer {
+      background: #111827;
+      color: #d1d5db;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    @media (max-width: 600px) {
+      nav { flex-direction: column; }
+      .hero { padding: 4rem 1.5rem; }
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <!-- এখানে আপনার ছবি দিতে পারেন, আপাতত একটি ডেমো ছবি দেওয়া হলো -->
-    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile Picture" class="profile-img">
-    
-    <h1>Hello, World!</h1>
-    <p>এটি আমার প্রথম কোড। আমি এখন GitHub Pages ব্যবহার করে আমার নিজের ওয়েবসাইট বানানো শিখছি। এটি খুবই মজার!</p>
-    
-    <!-- এখানে ক্লিক করলে একটি অ্যালার্ট আসবে -->
-    <button class="btn" onclick="alert('আপনি বাটনে ক্লিক করেছেন! ধন্যবাদ।')">আমাকে ক্লিক করুন</button>
+  <header>
+    <nav>
+      <div class="logo">MySite</div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="hero" id="home">
+    <h1>Welcome to My Website</h1>
+    <p>Simple, clean, and built to help you connect with your audience across the United States.</p>
+    <a href="#contact" class="btn">Get in Touch</a>
   </div>
+
+  <section class="about" id="about">
+    <h2>About Us</h2>
+    <p>We are passionate about delivering quality work and building lasting relationships with our customers. Our goal is to make every visit to our website a great experience.</p>
+  </section>
+
+  <section id="services">
+    <h2>Our Services</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">🚀</div>
+        <h3>Fast Delivery</h3>
+        <p>We deliver quality results quickly and on schedule.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎯</div>
+        <h3>Quality Focus</h3>
+        <p>Every detail is handled with care and attention.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💬</div>
+        <h3>Friendly Support</h3>
+        <p>Our team is always ready to help you succeed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <form onsubmit="event.preventDefault(); alert('Thank you! We will contact you soon.');">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 MySite. All rights reserved.</p>
+  </footer>
 
 </body>
 </html>
-</html>
-<button style="background-color: blue; color: white; padding: 10px 20px; border: none; border-radius: 5px;">আমাকে ক্লিক করুন</button>
-<br><br>
-<img src="https://via.placeholder.com/150" alt="Test Image">
-<body style="background-color: #f0f8ff; font-family: Arial, sans-serif; text-align: center; margin-top: 50px;">
-  <h1>স্বাগতম!</h1>
-<p>আমার নতুন ওয়েবসাইটে আপনাকে স্বাগতম।</p>
-<button style="background-color: green; color: white; padding: 10px;">ক্লিক করুন</button>
