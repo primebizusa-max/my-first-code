@@ -1,0 +1,41 @@
+
+name: Create YouTube Shorts
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  make-video:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install libraries
+        run: pip install -r requirements.txt
+
+      - name: Create video
+        run: python make_video.py
+
+      - name: Save MP4 video
+        uses: actions/upload-artifact@v4
+        with:
+          name: YouTube-Shorts
+          path: output/shorts.mp4
